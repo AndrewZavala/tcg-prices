@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Proxies — Spell Tag</title>
+  <meta name="description" content="Paste a CubeKoga list and print Pokémon proxy sheets. Nine cards per page." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/star-piece.css?v=detail-img1" />
+  <link rel="stylesheet" href="/static/spell-tag.css?v=40" />
+  <link rel="icon" href="/static/spell-tag-logo.png?v=10" type="image/png" />
+  <link rel="apple-touch-icon" href="/static/spell-tag-logo.png?v=10" />
+</head>
+<body class="sp-body st-body">
+  <div class="sp-stars" aria-hidden="true"></div>
+
+  <div class="sp-topbar">
+    <nav class="sp-topbar-nav" aria-label="Primary">
+      <a href="/" class="sp-topbar-link">Search</a>
+      <a href="/sets" class="sp-topbar-link">Sets</a>
+      <a href="/contact" class="sp-topbar-link">Contact</a>
+      <a href="/proxies" class="sp-topbar-link is-active" aria-current="page">Proxies</a>
+    </nav>
+    <div class="sp-topbar-account">
+      <a class="sp-topbar-login" href="/login">Sign in</a>
+    </div>
+  </div>
+
+  <header class="sp-nav">
+    <a class="sp-brand st-brand" href="/" aria-label="Spell Tag home">
+      <img
+        src="/static/spell-tag-wordmark.png?v=9"
+        alt="Spell Tag"
+        class="st-wordmark"
+        width="280"
+        height="131"
+      />
+    </a>
+    <p class="sp-tagline">Proxies</p>
+  </header>
+
+  <main class="sp-main">
+    <section class="sp-panel">
+      <h2 class="sp-contact-title">Print proxies</h2>
+      <p class="sp-hint">
+        Paste a list copied from CubeKoga. Each card prints at 2.48″ wide by 3.46″ tall,
+        nine to a Letter page. In the print dialog, choose Save as PDF, paper size Letter,
+        scale 100%, and default margins.
+      </p>
+      <form id="proxyForm" class="sp-proxy-form">
+        <label class="sp-field">
+          <span class="sp-label">CubeKoga list</span>
+          <textarea id="proxyList" rows="14" spellcheck="false" placeholder="Pokemon - 2
+1 Ludicolo PL 34
+1 Charizard PR-SW SWSH066"></textarea>
+        </label>
+        <div class="sp-proxy-actions">
+          <button type="submit" class="sp-btn-primary" id="proxyMatch">Find cards</button>
+          <button type="button" class="sp-btn-primary" id="proxyPrint" hidden>Open printable page</button>
+        </div>
+        <p class="sp-proxy-status" id="proxyStatus" role="status"></p>
+      </form>
+      <div id="proxyMisses"></div>
+      <div class="sp-proxy-grid" id="proxyGrid"></div>
+    </section>
+  </main>
+
+  <footer class="sp-footer">
+    <p><strong>Spell Tag</strong> · Unofficial fan project · Not affiliated with Nintendo, Game Freak, or Creatures</p>
+  </footer>
+
+  <script src="/static/spelltag-auth.js?v=6"></script>
+  <script src="/static/proxies.js?v=1"></script>
+</body>
+</html>

@@ -26,6 +26,7 @@ from spelltag_collections import init_spelltag_collections, router as collection
 from spelltag_oracle_tags import init_spelltag_oracle_tags, router as oracle_tags_router
 from spelltag_art_tags import init_spelltag_art_tags, router as art_tags_router
 from spelltag_contact import init_spelltag_contact, router as contact_router
+from spelltag_proxies import init_spelltag_proxies, router as proxies_router
 
 DATABASE_URL = os.environ.get(
     "DATABASE_URL",
@@ -88,7 +89,7 @@ POKEMON_MIGRATIONS = (
 
 
 _HTML_PATHS = frozenset(
-    {"/", "/pokemon", "/spell-tag", "/collections", "/sets", "/contact", "/login", "/admin/messages"}
+    {"/", "/pokemon", "/spell-tag", "/collections", "/sets", "/contact", "/proxies", "/login", "/admin/messages"}
 )
 
 
@@ -142,12 +143,14 @@ init_spelltag_collections(engine)
 init_spelltag_oracle_tags(engine)
 init_spelltag_art_tags(engine)
 init_spelltag_contact(engine)
+init_spelltag_proxies(engine)
 app.include_router(pokemon_router)
 app.include_router(auth_router)
 app.include_router(collections_router)
 app.include_router(oracle_tags_router)
 app.include_router(art_tags_router)
 app.include_router(contact_router)
+app.include_router(proxies_router)
 
 
 def _apply_sql_file(conn, filename: str) -> None:
@@ -208,6 +211,11 @@ def sets_page():
 @app.get("/contact")
 def contact_page():
     return _page("contact.html")
+
+
+@app.get("/proxies")
+def proxies_page():
+    return _page("proxies.html")
 
 
 @app.get("/login")
