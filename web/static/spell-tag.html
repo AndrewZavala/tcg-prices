@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/star-piece.css?v=cardsize1" />
+  <link rel="stylesheet" href="/static/star-piece.css?v=cardsize2" />
   <link rel="stylesheet" href="/static/spell-tag.css?v=36" />
   <link rel="icon" href="/static/spell-tag-logo.png?v=10" type="image/png" />
   <link rel="apple-touch-icon" href="/static/spell-tag-logo.png?v=10" />
@@ -91,11 +91,6 @@
               <button type="button" class="sp-segment-btn" data-unique="art" role="tab" aria-selected="false">Unique Arts</button>
             </div>
             <span class="sp-result-count" id="resultCount"></span>
-            <div class="sp-zoom" role="group" aria-labelledby="cardSizeLabel">
-              <span class="sp-label" id="cardSizeLabel">Card size</span>
-              <button type="button" class="sp-zoom-btn" id="zoomOut" aria-label="Smaller cards" title="Smaller cards">− Smaller</button>
-              <button type="button" class="sp-zoom-btn" id="zoomIn" aria-label="Larger cards" title="Larger cards">+ Larger</button>
-            </div>
           </div>
           <p class="sp-hint sp-adv-hint">
             <em>Pokémon</em> groups every printing of a species.
@@ -247,16 +242,23 @@
 
     </section>
 
-    <nav class="sp-pagination" data-pagination aria-label="Results pages (top)" hidden>
-      <button type="button" class="sp-page-btn" data-page-prev disabled>← Previous</button>
-      <span class="sp-page-info" data-page-info></span>
-      <label class="sp-page-jump">
-        <span class="sp-visually-hidden">Jump to page</span>
-        <span aria-hidden="true">Go to</span>
-        <input type="number" class="sp-page-jump-input" data-page-jump min="1" value="1" inputmode="numeric" />
-        <button type="button" class="sp-page-btn" data-page-go>Go</button>
-      </label>
-      <button type="button" class="sp-page-btn" data-page-next disabled>Next →</button>
+    <nav class="sp-pagination sp-results-toolbar" data-pagination aria-label="Results pages (top)" hidden>
+      <div class="sp-pagination-controls" data-page-controls>
+        <button type="button" class="sp-page-btn" data-page-prev disabled>← Previous</button>
+        <span class="sp-page-info" data-page-info></span>
+        <label class="sp-page-jump">
+          <span class="sp-visually-hidden">Jump to page</span>
+          <span aria-hidden="true">Go to</span>
+          <input type="number" class="sp-page-jump-input" data-page-jump min="1" value="1" inputmode="numeric" />
+          <button type="button" class="sp-page-btn" data-page-go>Go</button>
+        </label>
+        <button type="button" class="sp-page-btn" data-page-next disabled>Next →</button>
+      </div>
+      <div class="sp-zoom" role="group" aria-labelledby="cardSizeLabel">
+        <span class="sp-label" id="cardSizeLabel">Card size</span>
+        <button type="button" class="sp-zoom-btn" id="zoomOut" aria-label="Smaller cards" title="Smaller cards">− Smaller</button>
+        <button type="button" class="sp-zoom-btn" id="zoomIn" aria-label="Larger cards" title="Larger cards">+ Larger</button>
+      </div>
     </nav>
 
     <div id="cardGrid" class="sp-grid" aria-live="polite"></div>
@@ -294,7 +296,7 @@
     </div>
   </dialog>
 
-  <script src="/static/pokemon.js?v=searchhelp1"></script>
+  <script src="/static/pokemon.js?v=cardsize2"></script>
   <script src="/static/spelltag-auth.js?v=6"></script>
 </body>
 </html>

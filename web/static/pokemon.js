@@ -1772,7 +1772,10 @@
     const show = total > limit;
 
     paginationEls.forEach((nav) => {
-      nav.hidden = !show;
+      const isToolbar = nav.classList.contains("sp-results-toolbar");
+      nav.hidden = isToolbar ? total === 0 : !show;
+      const controls = nav.querySelector("[data-page-controls]");
+      if (controls) controls.hidden = !show;
       const info = nav.querySelector("[data-page-info]");
       const prev = nav.querySelector("[data-page-prev]");
       const next = nav.querySelector("[data-page-next]");

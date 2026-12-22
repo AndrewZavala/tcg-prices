@@ -1089,6 +1089,19 @@ body {
     flex-wrap: wrap;
   }
 
+  .sp-results-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  .sp-pagination-controls,
+  .sp-results-toolbar .sp-zoom {
+    grid-column: 1;
+  }
+
+  .sp-results-toolbar .sp-zoom {
+    justify-self: end;
+  }
+
   .sp-zoom-btn,
   .sp-page-btn,
   .sp-clear-btn {
@@ -1326,6 +1339,31 @@ body {
   background: var(--sp-glass);
   border: 1px solid var(--sp-glass-border);
   border-radius: var(--sp-radius);
+}
+
+.sp-results-toolbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.75rem 1rem;
+}
+
+.sp-pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  grid-column: 2;
+}
+
+.sp-results-toolbar .sp-zoom {
+  grid-column: 3;
+  justify-self: end;
+  margin-left: 0;
+}
+
+.sp-pagination-controls[hidden] {
+  display: none;
 }
 
 .sp-page-btn {
