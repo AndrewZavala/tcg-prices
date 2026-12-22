@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/star-piece.css?v=detail-img1" />
+  <link rel="stylesheet" href="/static/star-piece.css?v=searchhelp1" />
   <link rel="stylesheet" href="/static/spell-tag.css?v=36" />
   <link rel="icon" href="/static/spell-tag-logo.png?v=10" type="image/png" />
   <link rel="apple-touch-icon" href="/static/spell-tag-logo.png?v=10" />
@@ -50,7 +50,7 @@
       <div class="sp-search-row">
         <label class="sp-field sp-field-grow">
           <span class="sp-label">Search</span>
-          <input type="search" id="q" placeholder="Name… t:trainer -t:stadium is:team-plasma" autocomplete="off" />
+          <input type="search" id="q" placeholder="charizard, t:supporter, o:&quot;draw a card&quot;" autocomplete="off" />
         </label>
         <button type="button" class="sp-adv-toggle" id="advToggle" aria-expanded="false" aria-controls="advPanel">
           Advanced
@@ -97,10 +97,9 @@
             </div>
           </div>
           <p class="sp-hint sp-adv-hint">
-            <em>Pokémon</em> rolls up by Dex #.
-            <em>Cards</em> needs an <strong>exact</strong> gameplay match — try
-            <button type="button" class="sp-linkish" data-quick="Dusknoir">Dusknoir</button>.
-            Oracle tags: <code>otag:rain-dance</code> · Art tags: <code>art:night</code> · Prizes: <code>prize:2</code> · Rules text: <code>o:"draw a card"</code>
+            <em>Pokémon</em> groups every printing of a species.
+            <em>Cards</em> keeps each different card.
+            <em>Unique Arts</em> keeps one of each illustration.
           </p>
         </div>
         <div class="sp-adv-grid">
@@ -180,73 +179,70 @@
         </div>
         <div class="sp-active-filters" id="activeFilters" hidden></div>
 
-        <details class="sp-syntax-help" id="syntaxHelp">
-          <summary>Search syntax</summary>
-          <div class="sp-syntax-body">
-            <p>Combine filters with spaces (AND). Works like <a href="https://pkmncards.com/" rel="noopener">pkmncards</a> — type in the search box or use Advanced.</p>
-
-            <h4>Card type <code>t:</code></h4>
-            <ul>
-              <li><button type="button" class="sp-linkish" data-quick="t:pokemon">t:pokemon</button> — Pokémon cards</li>
-              <li><button type="button" class="sp-linkish" data-quick="t:trainer">t:trainer</button> — Trainer cards</li>
-              <li><button type="button" class="sp-linkish" data-quick="t:energy">t:energy</button> — Energy cards</li>
-            </ul>
-
-            <h4>Trainer subtypes <code>t:</code></h4>
-            <ul>
-              <li><button type="button" class="sp-linkish" data-quick="t:supporter">t:supporter</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="t:item">t:item</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="t:stadium">t:stadium</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="t:tool">t:tool</button> — Pokémon Tool</li>
-            </ul>
-
-            <h4>Pokémon subtypes <code>is:</code></h4>
-            <ul>
-              <li><button type="button" class="sp-linkish" data-quick="is:basic">is:basic</button> · <button type="button" class="sp-linkish" data-quick="is:ex">is:ex</button> · <button type="button" class="sp-linkish" data-quick="is:stage-1">is:stage-1</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="is:team-plasma">is:team-plasma</button> · <button type="button" class="sp-linkish" data-quick="is:restored">is:restored</button></li>
-            </ul>
-
-            <h4>Other filters</h4>
-            <ul class="sp-syntax-compact">
-              <li><code>c:grass</code> or <code>c:r</code> — energy color (<code>c:l</code> = Lightning; letters: g r w l p f d m y n c)</li>
-              <li><button type="button" class="sp-linkish" data-quick="weakness:l">weakness:l</button> · <button type="button" class="sp-linkish" data-quick="weakness:fighting">weakness:fighting</button> — weakness type</li>
-              <li><button type="button" class="sp-linkish" data-quick="resistance:f">resistance:f</button> · <button type="button" class="sp-linkish" data-quick="resistance:psychic">resistance:psychic</button> — resistance type</li>
-              <li><button type="button" class="sp-linkish" data-quick="retreat:0">retreat:0</button> · <button type="button" class="sp-linkish" data-quick="retreat:1">retreat:1</button> · <button type="button" class="sp-linkish" data-quick="retreat:2">retreat:2</button> — retreat cost</li>
-              <li><code>set:me01</code> · <code>series:me</code> — TCG block / set</li>
-              <li><code>r:rare</code> · <code>r:ultra</code> — rarity</li>
-              <li><code>dex:591</code> — Pokédex number</li>
-              <li><code>stage:basic</code> · <code>stage:stage1</code></li>
-              <li><button type="button" class="sp-linkish" data-quick="prize:1">prize:1</button> · <button type="button" class="sp-linkish" data-quick="prize:2">prize:2</button> · <button type="button" class="sp-linkish" data-quick="prize:3">prize:3</button> — KO prize count</li>
-              <li><code>is:gen5</code> — Pokémon generation</li>
-              <li><code>is:legendary</code> · <code>is:mythical</code></li>
-              <li><button type="button" class="sp-linkish" data-quick="is:multicolor">is:multicolor</button> — two+ energy colors (type, attack cost, or energy-in-text; Colorless ignored unless Colorless-type)</li>
-              <li><button type="button" class="sp-linkish" data-quick="f:standard">f:standard</button> · <button type="button" class="sp-linkish" data-quick="f:expanded">f:expanded</button> — format legal (reprints of legal cards count)</li>
-              <li><button type="button" class="sp-linkish" data-quick="is:competitive">is:competitive</button> — Standard cards that appear in Limitless tournament decklists</li>
-              <li><button type="button" class="sp-linkish" data-quick="a:sugimori">a:sugimori</button> · <code>a:"Mitsuhiro Arita"</code> — illustrator (also <code>artist:</code>, <code>illustrator:</code>)</li>
-              <li><button type="button" class="sp-linkish" data-quick="usd>10">usd&gt;10</button> · <code>usd&lt;1</code> · <code>usd&gt;=5 usd&lt;=20</code> — TCGplayer market price (cheapest variant, updated weekly)</li>
-              <li><button type="button" class="sp-linkish" data-quick="is:starter">is:starter</button> · <button type="button" class="sp-linkish" data-quick="is:baby">is:baby</button> · <button type="button" class="sp-linkish" data-quick="is:eeveelution">is:eeveelution</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="is:paradox">is:paradox</button> · <button type="button" class="sp-linkish" data-quick="is:ultra-beast">is:ultra-beast</button> · <button type="button" class="sp-linkish" data-quick="is:fossil">is:fossil</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="is:pseudo-legendary">is:pseudo-legendary</button> · <button type="button" class="sp-linkish" data-quick="is:regional">is:regional</button></li>
-              <li><button type="button" class="sp-linkish" data-quick="has:ability">has:ability</button> — modern Ability only</li>
-              <li><button type="button" class="sp-linkish" data-quick="has:ability-any">has:ability-any</button> — any Ability / Poké-Power / Poké-Body / Pokémon Power / Trait</li>
-              <li><code>has:poke-power</code> · <code>has:poke-body</code> · <code>has:pokemon-power</code> · <code>has:omega-trait</code></li>
-              <li><code>o:active</code> — rules text contains word <em>active</em></li>
-              <li><code>o:"active spot"</code> — rules text contains phrase</li>
-              <li><code>o:"{L}"</code> or <code>o:{L}</code> — energy symbol in rules text (not attack cost, type, or weakness/resistance)</li>
-              <li><code>o:/pattern/</code> — rules text matches regex (case-insensitive)</li>
-            </ul>
-
-            <h4>Negation <code>-</code></h4>
-            <ul>
-              <li><button type="button" class="sp-linkish" data-quick="t:trainer -t:stadium">t:trainer -t:stadium</button> — trainers that aren’t Stadiums</li>
-              <li><button type="button" class="sp-linkish" data-quick="t:pokemon -c:fire">t:pokemon -c:fire</button> — Pokémon that aren’t Fire</li>
-              <li>Works with most filters: <code>-t:</code> <code>-is:</code> <code>-c:</code> <code>-weakness:</code> <code>-resistance:</code> <code>-retreat:</code> <code>-o:</code> <code>-otag:</code> <code>-art:</code> <code>-set:</code> <code>-prize:</code></li>
-            </ul>
-
-            <p class="sp-syntax-note">Example: <code>t:trainer t:supporter N</code> finds Supporter cards with “N” in the name. Click subtype pills on a card to filter instantly.</p>
-          </div>
-        </details>
       </div>
+
+      <details class="sp-syntax-help" id="syntaxHelp">
+        <summary>How to search</summary>
+        <div class="sp-syntax-body">
+          <p>Type a name. Add more words or filters and every part has to match. Put <code>-</code> in front of a filter to leave those cards out. <code>pokemon</code> and <code>Pokémon</code> match the same cards. Click an example to run it.</p>
+
+          <h4>Examples</h4>
+          <ul class="sp-syntax-examples">
+            <li>
+              <button type="button" class="sp-linkish" data-quick="charizard">charizard</button>
+              <span>any card named Charizard</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="&quot;professor's research&quot;">&quot;professor's research&quot;</button>
+              <span>that exact name</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="t:supporter">t:supporter</button>
+              <span>Supporter cards</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="charizard c:fire is:ex">charizard c:fire is:ex</button>
+              <span>Fire Charizard ex</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="t:pokemon -c:fire">t:pokemon -c:fire</button>
+              <span>Pokémon that aren’t Fire</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick='o:"draw a card"'>o:&quot;draw a card&quot;</button>
+              <span>rules text contains that phrase</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="o:this o:pokemon has:poke-power">o:this o:pokemon has:poke-power</button>
+              <span>rules say “this” and “pokemon”, and the card has a Poké-Power</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="pikachu usd>10">pikachu usd&gt;10</button>
+              <span>Pikachu worth more than $10</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick="f:standard is:competitive">f:standard is:competitive</button>
+              <span>Standard cards that show up in tournament lists</span>
+            </li>
+            <li>
+              <button type="button" class="sp-linkish" data-quick='a:"Mitsuhiro Arita"'>a:&quot;Mitsuhiro Arita&quot;</button>
+              <span>cards illustrated by Mitsuhiro Arita</span>
+            </li>
+          </ul>
+
+          <h4>Filters</h4>
+          <dl class="sp-syntax-ref">
+            <div><dt>t:</dt><dd>What kind of card. <code>t:pokemon</code> <code>t:trainer</code> <code>t:energy</code> <code>t:supporter</code> <code>t:item</code> <code>t:stadium</code> <code>t:tool</code></dd></div>
+            <div><dt>is:</dt><dd>A trait. <code>is:ex</code> <code>is:basic</code> <code>is:stage-1</code> <code>is:gen9</code> <code>is:legendary</code> <code>is:starter</code> <code>is:regional</code> <code>is:multicolor</code> <code>is:competitive</code></dd></div>
+            <div><dt>c:</dt><dd>Color. <code>c:fire</code> or the short letter <code>c:r</code>. Letters: g r w l p f d m y n c.</dd></div>
+            <div><dt>o:</dt><dd>Words in the rules. <code>o:active</code> <code>o:"draw a card"</code> <code>o:{L}</code> for a Lightning symbol.</dd></div>
+            <div><dt>has:</dt><dd>An ability. <code>has:ability</code> <code>has:poke-power</code> <code>has:poke-body</code> <code>has:pokemon-power</code></dd></div>
+            <div><dt>a:</dt><dd>Illustrator. Quote a full name: <code>a:"Mitsuhiro Arita"</code></dd></div>
+            <div><dt>usd</dt><dd>Price. <code>usd&gt;10</code> <code>usd&lt;=20</code></dd></div>
+            <div><dt>more</dt><dd><code>set:</code> <code>series:</code> <code>dex:</code> <code>r:</code> <code>stage:</code> <code>prize:</code> <code>retreat:</code> <code>weakness:</code> <code>resistance:</code> <code>f:standard</code> <code>otag:</code> <code>art:</code></dd></div>
+          </dl>
+        </div>
+      </details>
 
     </section>
 
@@ -297,7 +293,7 @@
     </div>
   </dialog>
 
-  <script src="/static/pokemon.js?v=accentfold1"></script>
+  <script src="/static/pokemon.js?v=searchhelp1"></script>
   <script src="/static/spelltag-auth.js?v=6"></script>
 </body>
 </html>

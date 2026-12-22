@@ -443,9 +443,54 @@ body {
 }
 
 .sp-syntax-help {
-  margin-top: 0.85rem;
+  margin-top: 0.75rem;
   border-top: 1px solid rgba(255, 110, 180, 0.12);
   padding-top: 0.65rem;
+}
+
+.sp-syntax-examples {
+  list-style: none;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.28rem;
+}
+
+.sp-syntax-examples li {
+  display: grid;
+  grid-template-columns: minmax(11rem, 22rem) minmax(0, 1fr);
+  gap: 0.2rem 0.85rem;
+  align-items: baseline;
+}
+
+.sp-syntax-examples .sp-linkish {
+  justify-self: start;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+.sp-syntax-ref {
+  margin: 0.35rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.sp-syntax-ref > div {
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  gap: 0.45rem;
+  align-items: baseline;
+}
+
+.sp-syntax-ref dt {
+  margin: 0;
+  font-weight: 700;
+  color: var(--sp-cyan);
+}
+
+.sp-syntax-ref dd {
+  margin: 0;
 }
 
 .sp-syntax-help summary {
@@ -988,6 +1033,12 @@ body {
   .sp-search-row {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  .sp-syntax-examples li,
+  .sp-syntax-ref > div {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
   }
 
   .sp-field,

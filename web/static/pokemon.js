@@ -2154,7 +2154,7 @@
   document.querySelectorAll(".sp-linkish").forEach((btn) => {
     btn.addEventListener("click", () => {
       qEl.value = btn.dataset.quick || "";
-      openAdvanced();
+      if (advPanel && advPanel.contains(btn)) openAdvanced();
       resetOffsetAndSearch();
     });
   });
