@@ -119,7 +119,7 @@ def _normalize_name(name: str) -> str:
 _ACCENT_FROM = (
     "àáâãäåāăąèéêëēĕėęěìíîïīĭįıòóôõöøōŏőùúûüūŭůűųýÿñç"
 )
-_ACCENT_TO = "aaaaaaaaaeeeeeeeeeeiiiiiiiiiooooooooouuuuuuuuuuyync"
+_ACCENT_TO = "aaaaaaaaaeeeeeeeeeiiiiiiiiooooooooouuuuuuuuuyync"
 
 
 def _sql_name_folded(expr: str = "c.name") -> str:

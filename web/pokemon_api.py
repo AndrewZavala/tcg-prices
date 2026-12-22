@@ -25,7 +25,7 @@ router = APIRouter(tags=["pokemon"])
 _ACCENT_FROM = (
     "àáâãäåāăąèéêëēĕėęěìíîïīĭįıòóôõöøōŏőùúûüūŭůűųýÿñç"
 )
-_ACCENT_TO = "aaaaaaaaaeeeeeeeeeeiiiiiiiiiooooooooouuuuuuuuuuyync"
+_ACCENT_TO = "aaaaaaaaaeeeeeeeeeiiiiiiiiooooooooouuuuuuuuuyync"
 
 
 def fold_accents(text: str) -> str:

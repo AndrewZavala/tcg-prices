@@ -29,6 +29,17 @@ class AccentFoldTests(unittest.TestCase):
         from pokemon_api import _ACCENT_FROM, _ACCENT_TO
 
         self.assertEqual(len(_ACCENT_FROM), len(_ACCENT_TO))
+        expected = {
+            **{ch: "a" for ch in "àáâãäåāăą"},
+            **{ch: "e" for ch in "èéêëēĕėęě"},
+            **{ch: "i" for ch in "ìíîïīĭįı"},
+            **{ch: "o" for ch in "òóôõöøōŏő"},
+            **{ch: "u" for ch in "ùúûüūŭůűų"},
+            **{ch: "y" for ch in "ýÿ"},
+            "ñ": "n",
+            "ç": "c",
+        }
+        self.assertEqual(dict(zip(_ACCENT_FROM, _ACCENT_TO)), expected)
 
     def test_query_tokens_treat_pokemon_spellings_the_same(self):
         self.assertEqual(fold_query_key("Pokémon"), "pokemon")
