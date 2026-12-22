@@ -384,7 +384,12 @@ _SUPERTYPE_RANK_SQL = """CASE c.category
 SHUFFLE_SORT_SQL = "md5(c.id || CAST(:shuffle_seed AS text)) ASC, c.id ASC"
 
 
-def resolve_sort(sort: str | None, direction: str | None) -> tuple[str, SortDir]:
+def resolve_sort(
+    sort: str | None,
+    direction: str | None,
+    *,
+    single_set: bool = False,
+) -> tuple[str, SortDir]:
     key = (sort or DEFAULT_SORT).strip().lower()
     if key == "random":
         key = "shuffle"
@@ -395,7 +400,11 @@ def resolve_sort(sort: str | None, direction: str | None) -> tuple[str, SortDir]
         key = DEFAULT_SORT
     d = (direction or "").strip().lower()
     if d not in ("asc", "desc"):
-        d = legacy_dir or SORT_DEFAULT_DIR.get(key, "asc")
+        # Catalog browse stays newest-first; a single set reads from #1.
+        if key == "set" and single_set and not legacy_dir:
+            d = "asc"
+        else:
+            d = legacy_dir or SORT_DEFAULT_DIR.get(key, "asc")
     return key, d  # type: ignore[return-value]
 
 
@@ -1668,7 +1677,7 @@ def search_pokemon_cards(
     direction: str | None = Query(
         None,
         alias="dir",
-        description="asc | desc (defaults: set, hp and price descending, others ascending)",
+        description="asc | desc (defaults: set desc, or set asc for a single set; hp and price descending, others ascending)",
     ),
     seed: str | None = Query(
         None,
@@ -1679,7 +1688,9 @@ def search_pokemon_cards(
     offset: int = Query(0, ge=0),
 ) -> dict[str, Any]:
     assert _engine is not None
-    sort_key, sort_dir = resolve_sort(sort, direction)
+    parsed = _parse_search_query(q)
+    single_set = bool((set_id or parsed["set_id"] or "").strip())
+    sort_key, sort_dir = resolve_sort(sort, direction, single_set=single_set)
 
     filters = ["1=1"]
     params: dict[str, Any] = {"limit": limit, "offset": offset}
@@ -1688,7 +1699,6 @@ def search_pokemon_cards(
         shuffle_seed = (seed or "").strip() or secrets.token_hex(8)
         params["shuffle_seed"] = shuffle_seed
     order = sort_order_sql(sort_key, sort_dir)
-    parsed = _parse_search_query(q)
     if parsed["name_q"]:
         # Accent-insensitive: "pokemon" matches "Pokémon", etc.
         filters.append(f"{_sql_accent_fold('c.name')} LIKE :q")

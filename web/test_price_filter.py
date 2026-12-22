@@ -67,6 +67,8 @@ def test_price_sorts_put_unpriced_last() -> None:
 def test_resolve_sort_defaults_and_legacy_keys() -> None:
     assert resolve_sort(None, None) == ("set", "desc")
     assert resolve_sort("set", None) == ("set", "desc")
+    assert resolve_sort("set", None, single_set=True) == ("set", "asc")
+    assert resolve_sort("set", "desc", single_set=True) == ("set", "desc")
     assert resolve_sort("name", None) == ("name", "asc")
     assert resolve_sort("price", None) == ("price", "desc")
     assert resolve_sort("hp", "asc") == ("hp", "asc")

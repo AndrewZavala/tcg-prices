@@ -29,8 +29,21 @@
     price_asc: ["price", "asc"],
   };
   let sortDir = SORT_DEFAULT_DIR[DEFAULT_SORT];
+  let sortDirLocked = false;
+
+  function queryHasSingleSet(q) {
+    return String(q || "")
+      .trim()
+      .split(/\s+/)
+      .some((token) => /^set:[^\s]+$/i.test(token));
+  }
+
+  function isSingleSetSearch() {
+    return Boolean(setEl && setEl.value) || queryHasSingleSet(qEl && qEl.value);
+  }
 
   function defaultSortDir(sort) {
+    if (sort === "set" && isSingleSetSearch()) return "asc";
     return SORT_DEFAULT_DIR[sort] || "asc";
   }
 
@@ -45,6 +58,7 @@
   }
 
   function resetSortDir() {
+    sortDirLocked = false;
     sortDir = defaultSortDir(sortEl.value);
     syncSortDirButton();
   }
@@ -1860,7 +1874,13 @@
     } else {
       sortEl.value = DEFAULT_SORT;
     }
-    sortDir = urlDir === "asc" || urlDir === "desc" ? urlDir : defaultSortDir(sortEl.value);
+    if (urlDir === "asc" || urlDir === "desc") {
+      sortDir = urlDir;
+      sortDirLocked = true;
+    } else {
+      sortDirLocked = false;
+      sortDir = defaultSortDir(sortEl.value);
+    }
     syncSortDirButton();
     if (sortEl.value === "shuffle") {
       shuffleSeed = (params.get("seed") || "").trim() || newShuffleSeed();
@@ -1918,6 +1938,10 @@
 
   async function search() {
     syncPageSizeFromControl();
+    if (!sortDirLocked && sortEl.value !== "shuffle") {
+      sortDir = defaultSortDir(sortEl.value);
+      syncSortDirButton();
+    }
     const params = buildSearchParams();
 
     updateActiveFilters();
@@ -2054,6 +2078,7 @@
     resetOffsetAndSearch();
   });
   sortDirBtn?.addEventListener("click", () => {
+    sortDirLocked = true;
     sortDir = sortDir === "desc" ? "asc" : "desc";
     syncSortDirButton();
     resetOffsetAndSearch();
