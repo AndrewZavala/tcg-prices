@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/star-piece.css?v=searchhelp1" />
+  <link rel="stylesheet" href="/static/star-piece.css?v=cardsize1" />
   <link rel="stylesheet" href="/static/spell-tag.css?v=36" />
   <link rel="icon" href="/static/spell-tag-logo.png?v=10" type="image/png" />
   <link rel="apple-touch-icon" href="/static/spell-tag-logo.png?v=10" />
@@ -91,9 +91,10 @@
               <button type="button" class="sp-segment-btn" data-unique="art" role="tab" aria-selected="false">Unique Arts</button>
             </div>
             <span class="sp-result-count" id="resultCount"></span>
-            <div class="sp-zoom" role="group" aria-label="Card size">
-              <button type="button" class="sp-zoom-btn" id="zoomOut" aria-label="Smaller cards">−</button>
-              <button type="button" class="sp-zoom-btn" id="zoomIn" aria-label="Larger cards">+</button>
+            <div class="sp-zoom" role="group" aria-labelledby="cardSizeLabel">
+              <span class="sp-label" id="cardSizeLabel">Card size</span>
+              <button type="button" class="sp-zoom-btn" id="zoomOut" aria-label="Smaller cards" title="Smaller cards">− Smaller</button>
+              <button type="button" class="sp-zoom-btn" id="zoomIn" aria-label="Larger cards" title="Larger cards">+ Larger</button>
             </div>
           </div>
           <p class="sp-hint sp-adv-hint">

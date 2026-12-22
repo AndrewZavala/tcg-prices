@@ -665,22 +665,27 @@ body {
 .sp-zoom {
   display: flex;
   align-items: center;
-  gap: 0.35rem;
-  margin-left: auto;
+  gap: 0.4rem;
+  margin-left: 0.35rem;
   flex: 0 0 auto;
 }
 
+.sp-zoom .sp-label {
+  margin: 0;
+}
+
 .sp-zoom-btn {
-  width: 2rem;
+  min-width: 2rem;
   height: 2rem;
-  padding: 0;
+  padding: 0 0.65rem;
   border: 1px solid rgba(103, 232, 249, 0.28);
   border-radius: 8px;
   background: rgba(7, 11, 31, 0.45);
   color: var(--sp-text);
-  font-size: 1.15rem;
+  font-size: 0.78rem;
   font-weight: 700;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
   transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
@@ -1081,6 +1086,7 @@ body {
   .sp-zoom {
     margin-left: 0;
     justify-content: flex-start;
+    flex-wrap: wrap;
   }
 
   .sp-zoom-btn,
@@ -1088,6 +1094,10 @@ body {
   .sp-clear-btn {
     min-height: 2.75rem;
     min-width: 2.75rem;
+  }
+
+  .sp-zoom-btn {
+    flex: 1 1 auto;
   }
 
   .sp-page-btn {
