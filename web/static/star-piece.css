@@ -1362,6 +1362,7 @@ body {
   margin-left: 0;
 }
 
+.sp-pagination[hidden],
 .sp-pagination-controls[hidden] {
   display: none;
 }
