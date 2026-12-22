@@ -1226,6 +1226,11 @@ def _sql_prize_count(n: int) -> str:
     raise ValueError(f"unsupported prize count: {n}")
 
 
+def _fold_oracle_pattern(pattern: str) -> str:
+    """Accent-fold o: patterns so pokemon matches Pokémon in rules text."""
+    return fold_accents(pattern).lower()
+
+
 def _apply_oracle_text_filters(
     filters: list[str],
     params: dict[str, Any],
@@ -1233,30 +1238,30 @@ def _apply_oracle_text_filters(
     oracle_text: list[dict[str, str]],
     exclude_oracle_text: list[dict[str, str]],
 ) -> None:
-    text_sql = _oracle_searchable_text_sql()
+    text_sql = _sql_accent_fold(_oracle_searchable_text_sql())
     for idx, spec in enumerate(oracle_text):
         key = f"otext_{idx}"
         mode = spec["mode"]
-        pattern = spec["pattern"]
+        pattern = _fold_oracle_pattern(spec["pattern"])
         if mode == "regex":
             params[key] = pattern
             filters.append(f"{text_sql} ~* CAST(:{key} AS text)")
         elif mode == "phrase":
             params[key] = f"%{pattern}%"
-            filters.append(f"{text_sql} ILIKE :{key}")
+            filters.append(f"{text_sql} LIKE :{key}")
         else:
             params[key] = rf"\y{re.escape(pattern)}\y"
             filters.append(f"{text_sql} ~* CAST(:{key} AS text)")
     for idx, spec in enumerate(exclude_oracle_text):
         key = f"xotext_{idx}"
         mode = spec["mode"]
-        pattern = spec["pattern"]
+        pattern = _fold_oracle_pattern(spec["pattern"])
         if mode == "regex":
             params[key] = pattern
             filters.append(f"NOT ({text_sql} ~* CAST(:{key} AS text))")
         elif mode == "phrase":
             params[key] = f"%{pattern}%"
-            filters.append(f"NOT ({text_sql} ILIKE :{key})")
+            filters.append(f"NOT ({text_sql} LIKE :{key})")
         else:
             params[key] = rf"\y{re.escape(pattern)}\y"
             filters.append(f"NOT ({text_sql} ~* CAST(:{key} AS text))")

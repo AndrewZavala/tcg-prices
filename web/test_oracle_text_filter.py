@@ -65,9 +65,23 @@ def test_apply_oracle_text_filters_word_and_phrase() -> None:
     )
     assert len(filters) == 2
     assert "~*" in filters[0]
-    assert "ILIKE" in filters[1]
+    assert "LIKE" in filters[1]
+    assert "translate(lower(" in filters[0]
     assert params["otext_0"] == r"\yactive\y"
     assert params["otext_1"] == "%active spot%"
+
+
+def test_oracle_word_folds_pokemon_accent() -> None:
+    filters: list[str] = []
+    params: dict = {}
+    _apply_oracle_text_filters(
+        filters,
+        params,
+        oracle_text=[{"mode": "word", "pattern": "Pokémon"}],
+        exclude_oracle_text=[],
+    )
+    assert params["otext_0"] == r"\ypokemon\y"
+    assert "translate(lower(" in filters[0]
 
 
 def test_invalid_regex_ignored() -> None:
@@ -115,7 +129,7 @@ def test_apply_energy_symbol_filter() -> None:
     assert "~*" in filters[0]
     assert "->>'effect'" in filters[0]
     assert "attacks::text" not in filters[0]
-    assert params["otext_0"] == r"\{(?:L|Lightning)\}"
+    assert params["otext_0"] == r"\{(?:l|lightning)\}"
 
 
 if __name__ == "__main__":
@@ -126,6 +140,7 @@ if __name__ == "__main__":
     test_parse_oracle_negation()
     test_parse_quoted_name()
     test_apply_oracle_text_filters_word_and_phrase()
+    test_oracle_word_folds_pokemon_accent()
     test_invalid_regex_ignored()
     test_parse_energy_symbol_quoted()
     test_parse_energy_symbol_unquoted()
