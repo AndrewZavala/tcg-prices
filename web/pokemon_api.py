@@ -417,11 +417,12 @@ def sort_order_sql(key: str, direction: SortDir) -> str:
     if key == "supertype":
         return f"{_SUPERTYPE_RANK_SQL} {d}, c.name ASC, s.release_date ASC NULLS LAST, c.local_id"
     if key == "set":
+        # Direction is set order (newest vs oldest). Collector numbers always read from #1.
         # local_id is often "SM142" / "TG01" / "RC1" — never cast the whole string to int
         return (
             f"s.release_date {d} NULLS LAST, c.set_id {d}, "
-            f"NULLIF(regexp_replace(c.local_id, '[^0-9]', '', 'g'), '')::int {d} NULLS LAST, "
-            f"c.local_id {d} NULLS LAST"
+            f"NULLIF(regexp_replace(c.local_id, '[^0-9]', '', 'g'), '')::int ASC NULLS LAST, "
+            f"c.local_id ASC NULLS LAST"
         )
     if key == "dex":
         return f"c.dex_ids[1] {d} NULLS LAST, c.name ASC"
@@ -1677,7 +1678,7 @@ def search_pokemon_cards(
     direction: str | None = Query(
         None,
         alias="dir",
-        description="asc | desc (defaults: set desc, or set asc for a single set; hp and price descending, others ascending)",
+        description="asc | desc (defaults: set desc newest-first, or set asc for a single set; hp and price descending, others ascending). Set sort always uses collector numbers ascending.",
     ),
     seed: str | None = Query(
         None,

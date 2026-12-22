@@ -83,6 +83,9 @@ def test_resolve_sort_defaults_and_legacy_keys() -> None:
 
 def test_sort_direction_flips_primary_columns() -> None:
     assert sort_order_sql("set", "desc").startswith("s.release_date DESC NULLS LAST, c.set_id DESC")
+    assert "c.local_id ASC NULLS LAST" in sort_order_sql("set", "desc")
+    assert sort_order_sql("set", "asc").startswith("s.release_date ASC NULLS LAST, c.set_id ASC")
+    assert "c.local_id ASC NULLS LAST" in sort_order_sql("set", "asc")
     assert sort_order_sql("name", "desc").startswith("c.name DESC")
     assert "DESC" not in sort_order_sql("type", "asc").split(",")[0]
     assert sort_order_sql("type", "desc").split(",")[0].endswith("END DESC")
