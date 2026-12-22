@@ -42,6 +42,13 @@
     return tag === "input" || tag === "textarea" || tag === "select" || el.isContentEditable;
   }
 
+  function foldAccents(s) {
+    return String(s ?? "")
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase();
+  }
+
   function samePos(a, b) {
     if (!a || !b) return !a && !b;
     if (a.slot != null || b.slot != null) return a.slot === b.slot;
@@ -974,7 +981,7 @@
     }
 
     function coverOptionsHtml(query) {
-      const q = query.trim().toLowerCase();
+      const q = foldAccents(query.trim());
       const ordered = [...cardsById.values()].sort((a, b) => {
         const pa = pos.get(a.id);
         const pb = pos.get(b.id);
@@ -983,7 +990,7 @@
         return sa - sb;
       });
       const shown = q
-        ? ordered.filter((c) => `${c.name} ${c.set_name} ${c.local_id}`.toLowerCase().includes(q))
+        ? ordered.filter((c) => foldAccents(`${c.name} ${c.set_name} ${c.local_id}`).includes(q))
         : ordered;
       if (!shown.length) {
         return `<p class="sb-layouts-note">${q ? "No cards match." : "Add cards to this collection to use one as the cover."}</p>`;

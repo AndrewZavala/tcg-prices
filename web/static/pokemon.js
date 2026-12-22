@@ -357,11 +357,15 @@
     return `<div class="sp-stat-grid">${cells.join("")}</div>`;
   }
 
-  function slugifyTag(label) {
-    return String(label ?? "")
+  function foldAccents(s) {
+    return String(s ?? "")
       .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
+      .replace(/\p{M}/gu, "")
+      .toLowerCase();
+  }
+
+  function slugifyTag(label) {
+    return foldAccents(label)
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "");
   }
@@ -689,8 +693,8 @@
     const matchesQuery = (d, q) => {
       if (!q) return true;
       return (
-        String(d.label || "").toLowerCase().includes(q) ||
-        String(d.slug || "").toLowerCase().includes(q)
+        foldAccents(d.label).includes(q) ||
+        foldAccents(d.slug).includes(q)
       );
     };
 
@@ -730,7 +734,7 @@
 
     const renderMenu = (query) => {
       if (!menuEl) return;
-      const q = String(query || "").trim().toLowerCase();
+      const q = foldAccents(String(query || "").trim());
       const defs = [...bySlug.values()];
       const { roots } = buildTagTree(defs);
 
@@ -977,11 +981,7 @@
   }
 
   function abilityTypeToHasId(type) {
-    const n = String(type || "")
-      .normalize("NFKD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "");
+    const n = foldAccents(type).replace(/[^a-z0-9]+/g, "");
     if (n === "ability") return "ability";
     if (n === "pokepower") return "poke-power";
     if (n === "pokebody") return "poke-body";

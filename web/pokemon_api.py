@@ -34,6 +34,26 @@ def fold_accents(text: str) -> str:
     return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
 
 
+def fold_query_key(text: str) -> str:
+    """Lowercase + accent-fold for query tokens (Pokémon ↔ pokemon)."""
+    return fold_accents(text or "").lower()
+
+
+_CATEGORY_ALIASES = {
+    "pokemon": "Pokemon",
+    "trainer": "Trainer",
+    "energy": "Energy",
+}
+
+
+def canonical_category(raw: str | None) -> str | None:
+    """Map Pokemon / Pokémon / pokémon → Pokemon, or None if empty."""
+    key = fold_query_key(raw or "")
+    if not key:
+        return None
+    return _CATEGORY_ALIASES.get(key) or (raw or "").strip() or None
+
+
 def _sql_accent_fold(expr: str) -> str:
     """SQL expression: lower + latin accent fold (mirrors fold_accents for TCG names)."""
     return f"translate(lower({expr}), '{_ACCENT_FROM}', '{_ACCENT_TO}')"
@@ -173,7 +193,7 @@ def normalize_color_name(raw: str | None) -> str | None:
     """Map c:r / Fire / fire → canonical type string, or None if unknown."""
     if raw is None:
         return None
-    key = raw.strip().lower()
+    key = fold_query_key(raw)
     if not key:
         return None
     return COLOR_NAMES.get(key) or (raw.strip().title() if raw.strip() else None)
@@ -305,7 +325,7 @@ def _sql_has_any_ability() -> str:
 
 def _resolve_has_ability_kind(raw: str) -> str | None:
     """Return canonical has-kind slug, or None if unknown."""
-    key = (raw or "").strip().lower().replace("_", "-")
+    key = fold_query_key(raw).replace("_", "-")
     if key in ABILITY_HAS_ALIASES:
         return ABILITY_HAS_ALIASES[key]
     collapsed = re.sub(r"[^a-z0-9]+", "", key)
@@ -922,11 +942,7 @@ def _parse_search_query(
     if not q or not q.strip():
         return result
 
-    category_aliases = {
-        "pokemon": "Pokemon",
-        "trainer": "Trainer",
-        "energy": "Energy",
-    }
+    category_aliases = _CATEGORY_ALIASES
     trainer_subtype_aliases = {
         "supporter": "supporter",
         "item": "item",
@@ -973,7 +989,7 @@ def _parse_search_query(
             negated = True
             prefix = prefix[1:]
         val = raw_val.strip()
-        val_lower = val.lower()
+        val_lower = fold_query_key(val)
         if not val or not prefix:
             continue
 
@@ -1717,7 +1733,7 @@ def search_pokemon_cards(
         key = f"xartist_{idx}"
         filters.append(f"COALESCE({_sql_accent_fold('c.illustrator')}, '') NOT LIKE :{key}")
         params[key] = f"%{fold_accents(artist).lower()}%"
-    explicit_tags = [t.strip().lower() for t in (tag or "").split(",") if t.strip()]
+    explicit_tags = [fold_query_key(t) for t in (tag or "").split(",") if t.strip()]
     all_tags = list(dict.fromkeys(parsed["tags"] + explicit_tags))
     for idx, t in enumerate(all_tags):
         key = f"tag_{idx}"
@@ -1728,7 +1744,7 @@ def search_pokemon_cards(
         filters.append(f"NOT (:{key} = ANY(COALESCE(c.tags, ARRAY[]::text[])))")
         params[key] = t
 
-    explicit_otags = [t.strip().lower().replace("_", "-") for t in (otag or "").split(",") if t.strip()]
+    explicit_otags = [fold_query_key(t).replace("_", "-") for t in (otag or "").split(",") if t.strip()]
     all_otags = list(dict.fromkeys(parsed["oracle_tags"] + explicit_otags))
     # Each requested tag is AND'd; within a tag, parent matches any descendant (OR).
     for idx, slug in enumerate(all_otags):
@@ -1772,7 +1788,7 @@ def search_pokemon_cards(
         )
         params[key] = expanded
 
-    explicit_artags = [t.strip().lower().replace("_", "-") for t in (art or "").split(",") if t.strip()]
+    explicit_artags = [fold_query_key(t).replace("_", "-") for t in (art or "").split(",") if t.strip()]
     all_artags = list(dict.fromkeys(parsed["art_tags"] + explicit_artags))
     for idx, slug in enumerate(all_artags):
         expanded = [slug]
@@ -1816,7 +1832,7 @@ def search_pokemon_cards(
         params[key] = expanded
 
     gen = generation if generation is not None else parsed["generation"]
-    special = (pokemon_special or "").strip().lower() or parsed["pokemon_special"]
+    special = fold_query_key(pokemon_special or "") or parsed["pokemon_special"]
     if special and special not in ("legendary", "mythical", "notable"):
         special = None
     group_vals = list(parsed["species_groups"])
@@ -1865,7 +1881,7 @@ def search_pokemon_cards(
                 f"SELECT 1 FROM pokemon_species ps WHERE {' AND '.join(excl_clauses)}))"
             )
 
-    has_vals = {(h.strip().lower()) for h in (has or "").split(",") if h.strip()}
+    has_vals = {fold_query_key(h) for h in (has or "").split(",") if h.strip()}
     has_kinds: list[str] = list(parsed.get("has_ability_kinds") or [])
     exclude_kinds: list[str] = list(parsed.get("exclude_has_ability_kinds") or [])
     for raw in has_vals:
@@ -1923,7 +1939,7 @@ def search_pokemon_cards(
         filters.append(f"c.rarity IS DISTINCT FROM :{key}")
         params[key] = rar
 
-    eff_category = (category or parsed["category"] or "").strip() or None
+    eff_category = canonical_category(category) or parsed["category"]
     if unique == "pokemon":
         # Dex rollup is Pokémon-only (trainers/energy excluded for now).
         filters.append("c.category = 'Pokemon'")

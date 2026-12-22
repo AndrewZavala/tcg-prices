@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from fastapi import APIRouter, HTTPException, Request
@@ -63,8 +64,13 @@ class SetArtTagsBody(BaseModel):
     tags: list[str] = Field(default_factory=list)
 
 
+def _fold_accents(text: str) -> str:
+    decomposed = unicodedata.normalize("NFKD", text or "")
+    return "".join(ch for ch in decomposed if not unicodedata.combining(ch))
+
+
 def _normalize_slug(raw: str) -> str:
-    slug = (raw or "").strip().lower().replace("_", "-").replace(" ", "-")
+    slug = _fold_accents(raw).strip().lower().replace("_", "-").replace(" ", "-")
     slug = re.sub(r"[^a-z0-9-]+", "", slug)
     slug = re.sub(r"-+", "-", slug).strip("-")
     return slug
@@ -83,7 +89,7 @@ def _looks_like_slug(raw: str) -> bool:
     s = (raw or "").strip()
     if not s or " " in s:
         return False
-    return bool(SLUG_RE.match(s.lower().replace("_", "-")))
+    return bool(SLUG_RE.match(_fold_accents(s).lower().replace("_", "-")))
 
 
 def _resolve_slug_and_label(

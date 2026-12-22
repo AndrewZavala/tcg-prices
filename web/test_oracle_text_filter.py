@@ -28,6 +28,8 @@ def test_parse_oracle_word() -> None:
     parsed = _parse_search_query("o:active t:pokemon")
     assert parsed["oracle_text"] == [{"mode": "word", "pattern": "active"}]
     assert parsed["category"] == "Pokemon"
+    assert _parse_search_query("t:Pokémon")["category"] == "Pokemon"
+    assert _parse_search_query("t:pokémon")["category"] == "Pokemon"
 
 
 def test_parse_oracle_quoted_phrase() -> None:

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import unicodedata
 from typing import Any
 
 from fastapi import HTTPException
@@ -102,7 +103,11 @@ def assert_valid_parent(
     """Validate parent exists, is active, and would not create a cycle."""
     if not parent_slug:
         return None
-    parent = parent_slug.strip().lower().replace("_", "-")
+    parent = "".join(
+        ch
+        for ch in unicodedata.normalize("NFKD", parent_slug)
+        if not unicodedata.combining(ch)
+    ).strip().lower().replace("_", "-")
     row = conn.execute(
         text(
             f"""

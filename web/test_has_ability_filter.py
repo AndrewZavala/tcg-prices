@@ -28,6 +28,9 @@ def test_resolve_has_kinds() -> None:
     assert _resolve_has_ability_kind("ability") == "ability"
     assert _resolve_has_ability_kind("ability-any") == "ability-any"
     assert _resolve_has_ability_kind("poke-power") == "poke-power"
+    assert _resolve_has_ability_kind("poké-power") == "poke-power"
+    assert _resolve_has_ability_kind("Poké-Power") == "poke-power"
+    assert _resolve_has_ability_kind("pokémon-power") == "pokemon-power"
     assert _resolve_has_ability_kind("pokepower") == "poke-power"
     assert _resolve_has_ability_kind("omega-trait") == "omega-trait"
     assert _resolve_has_ability_kind("nope") is None

@@ -5,6 +5,13 @@
   const filterEl = document.getElementById("setsFilter");
   let allSets = [];
 
+  function foldAccents(s) {
+    return String(s ?? "")
+      .normalize("NFKD")
+      .replace(/\p{M}/gu, "")
+      .toLowerCase();
+  }
+
   function esc(s) {
     return String(s ?? "")
       .replace(/&/g, "&amp;")
@@ -55,11 +62,11 @@
   }
 
   function render() {
-    const needle = filterEl.value.trim().toLowerCase();
+    const needle = foldAccents(filterEl.value.trim());
     const sets = needle
       ? allSets.filter((s) =>
           [s.name, s.id, s.tcg_online_code, s.series_name].some((v) =>
-            String(v || "").toLowerCase().includes(needle)
+            foldAccents(v).includes(needle)
           )
         )
       : allSets;
