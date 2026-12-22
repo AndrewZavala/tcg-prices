@@ -13,6 +13,7 @@ POKEMONTCG_SET_ALIASES: dict[str, str] = {
     "me03": "me3",
     "me04": "me4",
     "me05": "me5",
+    "me06": "me6",
     "sv01": "sv1",
     "sv02": "sv2",
     "sv03": "sv3",

@@ -49,7 +49,7 @@ if (-not $SkipIngest) {
         if ($seriesLower -eq "bw") {
             $enrichSets += @("bw1","bwp","bw2","bw3","bw4","bw5","bw6","dv1","bw7","bw8","bw9","bw10","bw11")
         } elseif ($seriesLower -eq "me") {
-            $enrichSets += @("me01","mep","me02","me02.5","me03","me04","me05")
+            $enrichSets += @("me01","mep","me02","me02.5","me03","me04","me05","me06")
         } elseif ($seriesLower -eq "sv") {
             $enrichSets += @(
                 "sv01","sve","svp","sv02","sv03","sv03.5","mfb","sv04","sv04.5","sv05",

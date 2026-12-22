@@ -50,7 +50,7 @@ BW_SET_IDS = (
     "bw11",  # Legendary Treasures (+ Radiant Collection as RC## cards)
 )
 
-# Mega Evolution block — me01 (Mega Evolution) through me05 (Pitch Black)
+# Mega Evolution block — me01 (Mega Evolution) through me06 (Delta Reign)
 ME_BLOCK_SET_IDS = (
     "me01",   # Mega Evolution
     "mep",    # MEP Black Star Promos
@@ -59,6 +59,7 @@ ME_BLOCK_SET_IDS = (
     "me03",   # Perfect Order
     "me04",   # Chaos Rising
     "me05",   # Pitch Black
+    "me06",   # Delta Reign
 )
 
 # TCGdex files these under Mega Evolution; Spell Tag lists them as their own series.

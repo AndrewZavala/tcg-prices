@@ -59,6 +59,14 @@ def test_limitless_skips_non_numeric_numbers() -> None:
     assert limitless_image_url(None, "001") is None
 
 
+def test_delta_reign_uses_pokemontcg_me6() -> None:
+    from pokemon_image_urls import pokemontcg_image_urls
+
+    urls = pokemontcg_image_urls("me06-084", "084")
+    assert "https://images.pokemontcg.io/me6/84_hires.png" in urls
+    assert "https://images.pokemontcg.io/me06/84_hires.png" not in urls
+
+
 def test_unown_and_hgss_promos_use_pokemontcg_set_ids() -> None:
     from pokemon_image_urls import pokemontcg_image_urls
 
@@ -76,5 +84,6 @@ if __name__ == "__main__":
     test_backfill_cel25cc_charizard_uses_reprint_number()
     test_mep_alakazam_falls_back_to_tcgdex_and_limitless()
     test_limitless_skips_non_numeric_numbers()
+    test_delta_reign_uses_pokemontcg_me6()
     test_unown_and_hgss_promos_use_pokemontcg_set_ids()
     print("ok")

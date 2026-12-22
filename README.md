@@ -187,7 +187,7 @@ See [docs/STAR_PIECE.md](docs/STAR_PIECE.md).
 
 ```powershell
 .\pipeline\run_pokemon_pipeline.ps1 -Series bw
-.\pipeline\run_pokemon_pipeline.ps1 -Series me   # Mega Evolution → Pitch Black
+.\pipeline\run_pokemon_pipeline.ps1 -Series me   # Mega Evolution → Delta Reign
 ```
 
 Or a single set with enrich chained:
